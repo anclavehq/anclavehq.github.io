@@ -15,7 +15,7 @@ const DESCRIPTION_NAMES = 3;
 const named = projects.slice(0, DESCRIPTION_NAMES).map((project) => project.label);
 const listed = new Intl.ListFormat("en", { type: "conjunction" }).format(projects.length > named.length ? [...named, "more"] : named);
 const title = "Anclave, an open-source collective from France";
-const description = `Anclave is an open-source collective from France. It publishes ${listed} as free software, each with its own name and repository.`;
+const description = `Anclave is an open-source collective from France. It publishes ${listed}: free software, built in the open.`;
 ---
 
 <!doctype html>

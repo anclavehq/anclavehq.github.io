@@ -41,6 +41,6 @@
     {/if}
   </h1>
   <p class="mt-[clamp(16px,2.2cqw,24px)] mb-[clamp(40px,8cqw,96px)] max-w-[28em] text-[clamp(18px,2.2cqw,22px)] leading-[1.45] text-pretty">
-    An open-source collective from France. Every project is free and keeps its own name, its own colour and its own repository.
+    An open-source collective from France. Free software, built in the open.
   </p>
 </section>
