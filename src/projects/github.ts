@@ -18,6 +18,7 @@ const repositorySchema = z.object({
   fork: z.boolean(),
   private: z.boolean(),
   pushed_at: z.string(),
+  stargazers_count: z.number().int().nonnegative(),
 });
 export type Repository = z.infer<typeof repositorySchema>;
 

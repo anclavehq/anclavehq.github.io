@@ -19,6 +19,7 @@ export interface Project {
   leaf: string;
   logo: string | null;
   archived: boolean;
+  stars: number;
 }
 
 const NO_ASSERTION = "NOASSERTION";
@@ -47,6 +48,7 @@ const toProject = async (repo: Repository): Promise<Project> => {
     leaf: projectSheet.leaf ?? "#ffffff",
     logo: projectSheet.logo ? await logoDataUri(repo.full_name, projectSheet.logo) : null,
     archived: repo.archived,
+    stars: repo.stargazers_count,
   };
 };
 

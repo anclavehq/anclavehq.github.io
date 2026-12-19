@@ -7,6 +7,8 @@
     builtAt: Date;
   }
 
+  const STARS = new Intl.NumberFormat("en", { notation: "compact" });
+
   const PRIMARY = "btn border-ink bg-ink text-white hover:bg-white hover:text-ink";
   const SECONDARY = "btn border-ink hover:bg-ink hover:text-white";
 
@@ -39,7 +41,9 @@
       {/if}
     </div>
     <p class="text-[15.5px] text-pretty">{project.description}</p>
-    <p class="text-sm text-ink-soft">{meta}</p>
+    <p class="text-sm text-ink-soft">
+      {meta}{#if project.stars > 0}{meta ? " · " : ""}<span aria-hidden="true">★</span> {STARS.format(project.stars)}<span class="sr-only">{" stars"}</span>{/if}
+    </p>
     <div class="mt-auto flex gap-2.5 pt-2">
       {#if project.homepage}
         <a class={PRIMARY} href={project.homepage}>{project.homepageLabel}<span class="sr-only"> of {project.label}</span></a>
