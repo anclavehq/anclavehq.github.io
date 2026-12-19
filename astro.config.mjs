@@ -4,7 +4,6 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://anclavehq.github.io",
-  base: "/landing",
   build: {
     inlineStylesheets: "always",
   },
