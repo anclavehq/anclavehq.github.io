@@ -13,6 +13,7 @@
   const { project, builtAt }: Props = $props();
   const release = $derived(project.release);
   const version = $derived(release ? release.tag_name.replace(/^v?/, "v") : null);
+  const status = $derived([version, project.archived && "archived"].filter(Boolean).join(" · "));
   const meta = $derived(
     [project.language, project.license, release && `released ${timeAgo(release.published_at, builtAt)}`].filter(Boolean).join(", "),
   );
@@ -33,8 +34,8 @@
   <div class="flex flex-1 flex-col gap-2.5 pt-4">
     <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
       <h3 class="font-display text-[38px] leading-[.9] font-extrabold tracking-[.005em] uppercase">{project.label}</h3>
-      {#if version}
-        <span class="text-sm font-semibold whitespace-nowrap text-ink-soft">{version}</span>
+      {#if status}
+        <span class="text-sm font-semibold whitespace-nowrap text-ink-soft">{status}</span>
       {/if}
     </div>
     <p class="text-[15.5px] text-pretty">{project.description}</p>

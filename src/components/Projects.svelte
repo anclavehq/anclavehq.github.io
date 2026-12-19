@@ -26,6 +26,7 @@
       {#each rest as project (project.name)}
         <li class="break-inside-avoid border-t-2 border-ink pt-2.5 pb-3" id="p-{project.name}">
           <a class="font-bold underline-offset-4" href={project.homepage ?? project.url}>{project.label}</a>
+          {#if project.archived}<span class="text-sm font-semibold text-ink-soft">archived</span>{/if}
           <span class="block text-[14.5px] text-ink-soft">{project.description}</span>
         </li>
       {/each}

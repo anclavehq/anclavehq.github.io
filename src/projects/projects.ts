@@ -18,13 +18,14 @@ export interface Project {
   on: string;
   leaf: string;
   logo: string | null;
+  archived: boolean;
 }
 
 const NO_ASSERTION = "NOASSERTION";
 const WEB_URL = /^https?:\/\//;
 
 const isPublished = (repo: Repository) =>
-  !repo.archived && !repo.fork && !repo.private && !EXCLUDED_REPOSITORIES.has(repo.name.toLowerCase());
+  !repo.fork && !repo.private && !EXCLUDED_REPOSITORIES.has(repo.name.toLowerCase());
 
 const toProject = async (repo: Repository): Promise<Project> => {
   const [release, projectSheet] = await Promise.all([latestRelease(repo.full_name), sheet(repo.full_name)]);
@@ -45,6 +46,7 @@ const toProject = async (repo: Repository): Promise<Project> => {
     on: projectSheet.on ?? readableOn(colour),
     leaf: projectSheet.leaf ?? "#ffffff",
     logo: projectSheet.logo ? await logoDataUri(repo.full_name, projectSheet.logo) : null,
+    archived: repo.archived,
   };
 };
 
@@ -57,5 +59,5 @@ export const loadProjects = async (): Promise<Project[]> => {
   ]);
   const unique = new Map([...extra, ...owned].filter(isPublished).map((repo) => [repo.name.toLowerCase(), repo]));
   const projects = await Promise.all([...unique.values()].map(toProject));
-  return projects.sort((a, b) => lastActivity(b).localeCompare(lastActivity(a)));
+  return projects.sort((a, b) => Number(a.archived) - Number(b.archived) || lastActivity(b).localeCompare(lastActivity(a)));
 };

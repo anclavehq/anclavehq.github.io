@@ -10,10 +10,11 @@ import Seo from "../components/Seo.astro";
 import { loadProjects } from "../projects/projects";
 
 const projects = await loadProjects();
+const active = projects.filter((project) => !project.archived);
 const builtAt = new Date();
 const DESCRIPTION_NAMES = 3;
-const named = projects.slice(0, DESCRIPTION_NAMES).map((project) => project.label);
-const listed = new Intl.ListFormat("en", { type: "conjunction" }).format(projects.length > named.length ? [...named, "more"] : named);
+const named = active.slice(0, DESCRIPTION_NAMES).map((project) => project.label);
+const listed = new Intl.ListFormat("en", { type: "conjunction" }).format(active.length > named.length ? [...named, "more"] : named);
 const title = "Anclave, an open-source collective from France";
 const description = `Anclave is an open-source collective from France. It publishes ${listed}: free software, built in the open.`;
 ---
@@ -30,7 +31,7 @@ const description = `Anclave is an open-source collective from France. It publis
   <body class="@container bg-white font-sans text-base leading-normal text-ink antialiased">
     <Header />
     <main>
-      <Hero projects={projects} />
+      <Hero projects={active} />
       <Projects projects={projects} builtAt={builtAt} />
       <Questions projects={projects} />
     </main>
