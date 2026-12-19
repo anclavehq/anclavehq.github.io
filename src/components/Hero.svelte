@@ -17,7 +17,7 @@
   };
 </script>
 
-<section class="wrap" aria-labelledby="hero-title">
+<section class="wrap @container" aria-labelledby="hero-title">
   <h1 id="hero-title" class="caps mt-[clamp(28px,6cqw,80px)] text-[clamp(46px,9cqw,116px)] leading-[1.14] text-balance">
     Anclave publishes
     {#each named as project, index (project.name)}
