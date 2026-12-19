@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-schibsted);
+  --font-display: var(--font-sofia);
+  --color-ink: #0b1f33;
+  --color-ink-soft: #4b6178;
+}
+
+@layer base {
+  html {
+    scrollbar-color: var(--color-ink) #ffffff;
+    scrollbar-width: thin;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #ffffff;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink);
+    border: 2px solid #ffffff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@utility wrap {
+  margin-inline: auto;
+  max-width: 1240px;
+  padding-inline: clamp(20px, 5cqw, 56px);
+}
+
+@utility caps {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.84;
+}
+
+@utility btn {
+  display: inline-block;
+  border: 2px solid currentColor;
+  padding: 9px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+  &:active {
+    transform: translateY(1px);
+  }
+}

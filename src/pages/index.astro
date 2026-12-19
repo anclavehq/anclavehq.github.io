@@ -1,0 +1,39 @@
+---
+import "../styles/global.css";
+import { Font } from "astro:assets";
+import Footer from "../components/Footer.svelte";
+import Header from "../components/Header.svelte";
+import Hero from "../components/Hero.svelte";
+import Projects from "../components/Projects.svelte";
+import Questions from "../components/Questions.svelte";
+import Seo from "../components/Seo.astro";
+import { loadProjects } from "../projects/projects";
+
+const projects = await loadProjects();
+const builtAt = new Date();
+const DESCRIPTION_NAMES = 3;
+const named = projects.slice(0, DESCRIPTION_NAMES).map((project) => project.label);
+const listed = new Intl.ListFormat("en", { type: "conjunction" }).format(projects.length > named.length ? [...named, "more"] : named);
+const title = "Anclave, an open-source collective from France";
+const description = `Anclave is an open-source collective from France. It publishes ${listed} as free software, each with its own name and repository.`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo title={title} description={description} projects={projects} />
+    <Font cssVariable="--font-sofia" preload />
+    <Font cssVariable="--font-schibsted" preload />
+  </head>
+  <body class="@container bg-white font-sans text-base leading-normal text-ink antialiased">
+    <Header />
+    <main>
+      <Hero projects={projects} />
+      <Projects projects={projects} builtAt={builtAt} />
+      <Questions projects={projects} />
+    </main>
+    <Footer />
+  </body>
+</html>

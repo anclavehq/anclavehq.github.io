@@ -1,0 +1,93 @@
+---
+import { ORGANIZATION } from "../projects/config";
+import { absoluteUrl, sitePath } from "../site";
+import type { Project } from "../projects/projects";
+
+interface Props {
+  title: string;
+  description: string;
+  projects: Project[];
+}
+
+const OG_IMAGE = { path: "og.png", width: 1200, height: 630, alt: "Anclave, an open-source collective from France." };
+const THEME_COLOUR = "#0b1f33";
+
+const { title, description, projects } = Astro.props;
+const asset = (path: string) => absoluteUrl(path, Astro.site);
+const canonical = asset("");
+const image = asset(OG_IMAGE.path);
+const organizationUrl = `https://github.com/${ORGANIZATION}`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${canonical}#organization`,
+      name: "Anclave",
+      url: canonical,
+      logo: asset("apple-touch-icon.png"),
+      description,
+      sameAs: [organizationUrl],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${canonical}#website`,
+      name: "Anclave",
+      url: canonical,
+      inLanguage: "en",
+      publisher: { "@id": `${canonical}#organization` },
+    },
+    {
+      "@type": "ItemList",
+      name: "Projects published by Anclave",
+      itemListElement: projects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "SoftwareSourceCode",
+          name: project.label,
+          description: project.description || undefined,
+          codeRepository: project.url,
+          url: project.homepage ?? project.url,
+          programmingLanguage: project.language ?? undefined,
+          license: project.license ? `https://spdx.org/licenses/${project.license}.html` : undefined,
+          version: project.release?.tag_name,
+          publisher: { "@id": `${canonical}#organization` },
+        },
+      })),
+    },
+  ],
+};
+const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content={THEME_COLOUR} />
+<link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml" />
+<link rel="icon" href={sitePath("favicon-96.png")} type="image/png" sizes="96x96" />
+<link rel="apple-touch-icon" href={sitePath("apple-touch-icon.png")} />
+<link rel="sitemap" href={sitePath("sitemap.xml")} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Anclave" />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content={String(OG_IMAGE.width)} />
+<meta property="og:image:height" content={String(OG_IMAGE.height)} />
+<meta property="og:image:alt" content={OG_IMAGE.alt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={OG_IMAGE.alt} />
+
+<script type="application/ld+json" set:html={jsonLd} />
